@@ -1,0 +1,639 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftStudio &mdash; Premium Design Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=light13" />
+  <!-- Fabric.js handles all canvas drawing / object manipulation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+  <!-- Socket.io client for real-time collaboration -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+  <!-- ============ HOME / CRAFTSTUDIO DASHBOARD SCREEN ============ -->
+  <div id="home-screen" class="screen home-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="canva-nav">
+      <div class="nav-left">
+        <button class="nav-icon-btn" id="btn-menu" title="Menu" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="#home" class="brand-logo" id="brand-logo" aria-label="CraftStudio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#001E36" />
+              <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#31A8FF" stroke-width="2.5" />
+              <text x="32" y="42" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-1" fill="#31A8FF">Cs</text>
+            </svg>
+          </span>
+          <span class="brand-text">Craft<span class="brand-accent">Studio</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <button class="nav-link" type="button">Design spotlight <span class="chevron">&#8964;</span></button>
+          <button class="nav-link" type="button">Business <span class="chevron">&#8964;</span></button>
+          <button class="nav-link" type="button">Education <span class="chevron">&#8964;</span></button>
+          <button class="nav-link" type="button">Plans and pricing <span class="chevron">&#8964;</span></button>
+          <button class="nav-link" type="button">Learn <span class="chevron">&#8964;</span></button>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-icon-btn theme-toggle-btn" id="btn-theme-toggle" title="Theme" aria-label="Switch theme" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Download app" aria-label="Download app">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Settings" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Notifications" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+        <button class="btn-create-design" id="btn-create-design" type="button">Create a design</button>
+        <div id="auth-controls" class="auth-controls">
+          <button type="button" class="auth-btn auth-btn-login" id="btn-open-login">Log in</button>
+          <button type="button" class="auth-btn auth-btn-signup" id="btn-open-signup">Sign up</button>
+        </div>
+        <div id="auth-user-menu" class="auth-user-menu" hidden>
+          <div class="user-avatar" id="auth-user-avatar" title="Account">
+            <span id="auth-user-initials">U</span>
+            <span class="avatar-badge"></span>
+          </div>
+          <span id="auth-user-name" class="auth-user-name">User</span>
+          <button type="button" class="auth-btn auth-btn-logout" id="btn-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="dashboard-main">
+
+      <!-- Gradient Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-top-actions">
+          <button class="hero-ghost-btn" id="btn-custom-size" type="button">Custom size</button>
+          <button class="hero-ghost-btn" id="btn-upload-home" type="button">Upload</button>
+          <input type="file" id="home-upload-input" accept="image/*" hidden />
+        </div>
+
+        <h1 class="hero-title">What will you design today?</h1>
+
+        <div class="hero-search-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="dashboard-search"
+            class="hero-search-input"
+            placeholder="Search templates, formats, or your projects..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="hero-categories" id="hero-categories">
+          <button class="cat-item active" data-cat="all" type="button">
+            <span class="cat-circle cat-foryou">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#3a7bfd"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
+            </span>
+            <span class="cat-label">For you</span>
+          </button>
+          <button class="cat-item" data-cat="docs" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#00a8a8"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.8H8V12zm0 3.5h8v1.8H8v-1.8zm0-7h4v1.8H8V8.5z"/></svg>
+            </span>
+            <span class="cat-label">Docs</span>
+          </button>
+          <button class="cat-item" data-cat="whiteboards" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#00a86b"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 13l3-3 3 3 2-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="cat-label">Whiteboards</span>
+          </button>
+          <button class="cat-item" data-cat="presentations" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#f59e0b"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="10" r="2.2" fill="#fff"/></svg>
+            </span>
+            <span class="cat-label">Presentations</span>
+          </button>
+          <button class="cat-item" data-cat="social" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff4d5a"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M9 17l-2 3 5-3"/><path d="M12 13.5s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.9 1.4 1.4 0 0 1 2.5.9c0 1.7-2.5 3.2-2.5 3.2z" fill="#fff"/></svg>
+            </span>
+            <span class="cat-label">Social media</span>
+          </button>
+          <button class="cat-item" data-cat="videos" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#c04bff"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10l5-3v10l-5-3z"/></svg>
+            </span>
+            <span class="cat-label">Videos</span>
+          </button>
+          <button class="cat-item" data-cat="print" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#9b51e0"><path d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-4v5H7v-5H3v-6a2 2 0 0 1 2-2zm4 11h6v-4H9v4z"/></svg>
+            </span>
+            <span class="cat-label">Print products</span>
+          </button>
+          <button class="cat-item" data-cat="websites" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#5258d4"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18" stroke="#fff" stroke-width="2"/><circle cx="7" cy="6.5" r="1" fill="#fff"/><circle cx="10" cy="6.5" r="1" fill="#fff"/></svg>
+            </span>
+            <span class="cat-label">Websites</span>
+          </button>
+          <button class="cat-item" data-cat="all" type="button">
+            <span class="cat-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#374151"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+            </span>
+            <span class="cat-label">More</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- You might want to try... -->
+      <section class="dashboard-section">
+        <div class="section-header-row">
+          <h2 class="section-title">You might want to try...</h2>
+        </div>
+
+        <div class="try-carousel-wrap">
+          <div id="template-grid" class="try-grid"><!-- filled by js --></div>
+          <button class="carousel-next-btn" id="btn-carousel-next" title="Scroll right" aria-label="Scroll right" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent designs / Saved projects -->
+      <section class="dashboard-section recent-section">
+        <div class="section-header-row">
+          <h2 class="section-title">Recent designs</h2>
+        </div>
+        <div id="project-list" class="project-list"><!-- filled by js --></div>
+      </section>
+
+    </main>
+
+    <!-- Floating Help Button -->
+    <button class="fab-help" id="btn-help" title="Help" aria-label="Help" type="button">?</button>
+
+  </div>
+
+  <!-- ============ EDITOR SCREEN ============ -->
+  <div id="editor-screen" class="screen hidden canva-editor">
+
+    <!-- Top Gradient Header Bar -->
+    <header class="canva-topbar">
+      <div class="canva-top-left">
+        <button id="btn-home" class="canva-top-btn icon-only" title="Back to Home" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button class="canva-top-btn" type="button" id="canva-file-btn" title="File">File</button>
+        <button class="canva-top-btn" type="button" id="btn-resize" title="Resize page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          Resize
+        </button>
+        <button class="canva-top-btn" type="button" id="canva-editing-btn" title="Editing mode">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Editing
+        </button>
+        <span class="canva-top-divider"></span>
+        <button id="btn-undo" class="canva-top-btn icon-only" type="button" title="Undo (Ctrl+Z)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="btn-redo" class="canva-top-btn icon-only" type="button" title="Redo (Ctrl+Y)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+        <span class="canva-cloud-icon" title="All changes saved">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </span>
+      </div>
+
+      <div class="canva-top-center">
+        <input id="project-name-input" class="canva-title-input" value="Untitled Design" aria-label="Design title" />
+      </div>
+
+      <div class="canva-top-right">
+        <span id="presence-indicator" class="canva-presence" title="Active collaborators">&#9679; Solo</span>
+        <button id="btn-save" class="canva-top-btn canva-save-btn" type="button">Save</button>
+        <button id="btn-export" class="canva-share-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Editor Body -->
+    <div class="canva-body">
+
+      <!-- Far-left narrow icon rail -->
+      <nav class="canva-rail" aria-label="Editor Navigation">
+        <button class="canva-rail-btn sidebar-tab" data-panel="panel-templates" type="button" title="Design">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="10" y1="10" x2="10" y2="21"/></svg>
+          </span>
+          <span>Design</span>
+        </button>
+
+        <button class="canva-rail-btn sidebar-tab active" data-panel="panel-elements" type="button" title="Elements">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="6.5" r="3.5"/><polygon points="7 14 11 21 3 21"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>Elements</span>
+        </button>
+
+        <button class="canva-rail-btn" id="add-text" type="button" title="Add Text (T)">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          </span>
+          <span>Text</span>
+        </button>
+
+        <button class="canva-rail-btn" id="add-rect" type="button" title="Add Rectangle (R)">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/></svg>
+          </span>
+          <span>Shapes</span>
+        </button>
+
+        <label class="canva-rail-btn" title="Upload Image" style="cursor:pointer;">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+          <span>Uploads</span>
+          <input type="file" id="add-image" accept="image/*" hidden />
+        </label>
+
+        <button class="canva-rail-btn sidebar-tab" data-panel="panel-layers" type="button" title="Layers">
+          <span class="canva-rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <span>Layers</span>
+        </button>
+      </nav>
+
+      <!-- Left White Drawer Panel -->
+      <aside class="canva-drawer sidebar left-sidebar" id="canva-drawer">
+        <div class="canva-drawer-head">
+          <div class="canva-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <input type="text" id="canva-drawer-search" class="canva-search-input" placeholder="Search tools &amp; templates" />
+          </div>
+          <button type="button" id="btn-drawer-collapse" class="canva-drawer-collapse" title="Minimize panel" aria-label="Minimize panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <div class="canva-drawer-tabs">
+          <button class="canva-dtab drawer-tab active" data-panel="panel-elements" type="button">Discover</button>
+          <button class="canva-dtab drawer-tab" data-panel="panel-templates" type="button">Templates</button>
+          <button class="canva-dtab drawer-tab" data-panel="panel-layers" type="button">Layers</button>
+        </div>
+
+        <!-- Elements / Discover Panel -->
+        <div id="panel-elements" class="sidebar-panel canva-panel">
+          <div class="canva-section-head">
+            <h4>Quick add</h4>
+            <p>Click any tile to add it to your canvas</p>
+          </div>
+
+          <div class="canva-app-grid">
+            <button class="canva-app-tile" id="add-circle" type="button" data-quick="circle" title="Add Circle (C)">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>
+              </span>
+              <span class="canva-tile-label">Circle</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="rect" title="Add Rectangle (R)">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>
+              </span>
+              <span class="canva-tile-label">Square</span>
+            </button>
+
+            <button class="canva-app-tile" id="add-line" type="button" data-quick="line" title="Add Line (L)">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+              </span>
+              <span class="canva-tile-label">Line</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="text" title="Add Text (T)">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7V5h14v2M9 19h6M12 5v14"/></svg>
+              </span>
+              <span class="canva-tile-label">Heading</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="upload" title="Upload Photo">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </span>
+              <span class="canva-tile-label">Photos</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="templates" title="Browse Templates">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="canva-tile-label">Templates</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="duplicate" title="Duplicate Selected (Ctrl+J)">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span class="canva-tile-label">Duplicate</span>
+            </button>
+
+            <button class="canva-app-tile" type="button" data-quick="layers" title="Open Layers">
+              <span class="canva-tile-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+              <span class="canva-tile-label">Layers</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Templates Panel -->
+        <div id="panel-templates" class="sidebar-panel canva-panel hidden">
+          <div class="canva-section-head">
+            <h4>Templates</h4>
+            <p>Click a template to load it onto the canvas</p>
+          </div>
+          <div id="sidebar-template-grid" class="template-grid small"><!-- filled by js --></div>
+        </div>
+
+        <!-- Layers Panel -->
+        <div id="panel-layers" class="sidebar-panel canva-panel hidden">
+          <div class="canva-section-head">
+            <h4>Layers</h4>
+            <p>Reorder or remove objects on this page</p>
+          </div>
+          <div id="layers-list" class="layers-list"><!-- filled by js --></div>
+        </div>
+      </aside>
+      <div class="sidebar-collapse-rail" id="sidebar-collapse-rail">
+        <div class="sidebar-collapse-pill" id="sidebar-collapse-handle">
+          <button type="button" id="drawer-resize-grip" class="sidebar-pill-grip" title="Drag to resize panel" aria-label="Drag to resize panel">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+              <circle cx="3.5" cy="2.5" r="1.3"/>
+              <circle cx="8.5" cy="2.5" r="1.3"/>
+              <circle cx="3.5" cy="7" r="1.3"/>
+              <circle cx="8.5" cy="7" r="1.3"/>
+              <circle cx="3.5" cy="11.5" r="1.3"/>
+              <circle cx="8.5" cy="11.5" r="1.3"/>
+            </svg>
+          </button>
+          <span class="sidebar-pill-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-drawer-expand" class="sidebar-pill-toggle" title="Minimize panel" aria-label="Minimize panel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Light Canvas Stage -->
+      <main class="canvas-area canva-stage">
+
+        <!-- Floating white pill toolbar (Canva-style) -->
+        <div class="canva-floating-bar" aria-label="Object Properties">
+          <button id="btn-tool-edit" class="canva-tool-btn" type="button" title="Edit object">Edit</button>
+          <span class="canva-bar-sep"></span>
+          <button id="btn-tool-replace" class="canva-tool-btn" type="button" title="Replace image">Replace</button>
+          <input type="file" id="input-replace-image" accept="image/*" hidden />
+          <button id="btn-tool-bgremover" class="canva-tool-btn" type="button" title="BG Remover (Pro)">
+            BG Remover
+            <span class="canva-crown" aria-hidden="true">&#9819;</span>
+          </button>
+          <button id="btn-tool-eraser" class="canva-tool-btn" type="button" title="Eraser">Eraser</button>
+          <span class="canva-bar-sep"></span>
+
+          <input type="color" id="fill-color" title="Fill / Color" value="#7C5CFF" class="canva-color-swatch" />
+          <select id="font-family" title="Font family" class="canva-bar-select canva-compact-select">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Verdana">Verdana</option>
+          </select>
+          <input type="number" id="font-size" min="8" max="300" value="32" title="Font size" class="canva-bar-size" />
+
+          <div class="canva-tool-wrap">
+            <button id="btn-tool-stroke" class="canva-bar-btn" type="button" title="Border / Stroke" data-popover="pop-stroke">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </button>
+            <div id="pop-stroke" class="canva-tool-popover" hidden>
+              <label class="canva-pop-label">Border width <span id="val-stroke-w">0px</span></label>
+              <input type="range" id="range-stroke-w" min="0" max="20" value="0" />
+              <label class="canva-pop-label">Border color</label>
+              <input type="color" id="input-stroke-color" value="#1e293b" class="canva-color-swatch" />
+              <label class="canva-pop-label">Corner rounding <span id="val-corner-r">0px</span></label>
+              <input type="range" id="range-corner-r" min="0" max="80" value="0" />
+            </div>
+          </div>
+
+          <button id="btn-tool-crop" class="canva-bar-btn" type="button" title="Crop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+          </button>
+
+          <div class="canva-tool-wrap">
+            <button id="btn-tool-flip" class="canva-tool-btn" type="button" title="Flip" data-popover="pop-flip">Flip</button>
+            <div id="pop-flip" class="canva-tool-popover compact" hidden>
+              <button type="button" class="canva-pop-item" id="btn-flip-h">Flip horizontal</button>
+              <button type="button" class="canva-pop-item" id="btn-flip-v">Flip vertical</button>
+            </div>
+          </div>
+
+          <div class="canva-tool-wrap">
+            <button id="btn-tool-opacity" class="canva-bar-btn" type="button" title="Transparency" data-popover="pop-opacity">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6"/></svg>
+            </button>
+            <div id="pop-opacity" class="canva-tool-popover" hidden>
+              <label class="canva-pop-label">Transparency <span id="val-opacity">100%</span></label>
+              <input type="range" id="range-opacity" min="0" max="100" value="100" />
+            </div>
+          </div>
+
+          <div class="canva-tool-wrap">
+            <button id="btn-tool-effects" class="canva-tool-btn" type="button" title="Effects" data-popover="pop-effects">Effects</button>
+            <div id="pop-effects" class="canva-tool-popover compact" hidden>
+              <button type="button" class="canva-pop-item" data-effect="none">None (Reset)</button>
+              <button type="button" class="canva-pop-item" data-effect="shadow">Soft Shadow</button>
+              <button type="button" class="canva-pop-item" data-effect="grayscale">Grayscale</button>
+              <button type="button" class="canva-pop-item" data-effect="sepia">Sepia</button>
+              <button type="button" class="canva-pop-item" data-effect="bright">Brighten</button>
+            </div>
+          </div>
+
+          <button id="btn-tool-animate" class="canva-tool-btn" type="button" title="Animate">Animate</button>
+
+          <div class="canva-tool-wrap">
+            <button id="btn-tool-position" class="canva-tool-btn" type="button" title="Position" data-popover="pop-position">Position</button>
+            <div id="pop-position" class="canva-tool-popover compact" hidden>
+              <button type="button" class="canva-pop-item" id="btn-pos-forward">Bring forward</button>
+              <button type="button" class="canva-pop-item" id="btn-pos-backward">Send backward</button>
+              <button type="button" class="canva-pop-item" id="btn-pos-front">Bring to front</button>
+              <button type="button" class="canva-pop-item" id="btn-pos-back">Send to back</button>
+              <div class="canva-pop-sep"></div>
+              <button type="button" class="canva-pop-item" id="btn-pos-center">Center on page</button>
+              <div class="canva-pop-sep"></div>
+              <div style="font-size:11px;font-weight:700;color:#64748b;padding:4px 8px 2px;letter-spacing:.03em;text-transform:uppercase;">Align to page</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 4px 4px;">
+                <button type="button" class="canva-pop-item" id="btn-align-left">Left</button>
+                <button type="button" class="canva-pop-item" id="btn-align-top">Top</button>
+                <button type="button" class="canva-pop-item" id="btn-align-hcenter">Center</button>
+                <button type="button" class="canva-pop-item" id="btn-align-vcenter">Middle</button>
+                <button type="button" class="canva-pop-item" id="btn-align-right">Right</button>
+                <button type="button" class="canva-pop-item" id="btn-align-bottom">Bottom</button>
+              </div>
+            </div>
+          </div>
+
+          <span class="canva-bar-sep"></span>
+          <button id="btn-tool-style" class="canva-tool-btn" type="button" title="Copy / Paste style">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7a2 2 0 0 0-2 2v4"/><path d="M10 18v3"/></svg>
+            Style
+          </button>
+
+          <span class="canva-bar-sep"></span>
+          <button id="btn-tool-lock" class="canva-bar-btn" type="button" title="Lock / Unlock">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+          <button id="btn-duplicate" class="canva-bar-btn" type="button" title="Duplicate (Ctrl+J)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="btn-delete" class="canva-bar-btn danger" type="button" title="Delete">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          </button>
+        </div>
+
+        <!-- Centered Canvas Frame -->
+        <div class="canvas-scroll canva-canvas-wrap">
+          <div class="canva-canvas-card">
+            <canvas id="design-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Bottom Pages Bar (styled like + Add page) -->
+        <div class="canva-pages-wrap" id="canva-pages-wrap">
+          <button type="button" id="pages-collapse-handle" class="pages-collapse-handle" title="Minimize pages bar" aria-label="Minimize pages bar" aria-expanded="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="canva-pages-body" id="canva-pages-body">
+            <div class="page-tabs canva-page-tabs" id="page-tabs"><!-- filled by js --></div>
+            <div class="canva-add-page-group">
+              <button type="button" id="canva-add-page-bar" class="canva-add-page-bar">+ Add page</button>
+              <button type="button" id="canva-add-page-more" class="canva-add-page-more" title="Minimize / Expand pages bar" aria-label="Minimize pages bar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Stage Footer Bar (Notes, Timer, Zoom, Pages) -->
+        <footer class="canva-stage-footer" aria-label="Canvas Controls">
+          <div class="canva-footer-left">
+            <button type="button" id="canva-notes-btn" class="canva-footer-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>Notes</span>
+            </button>
+            <button type="button" id="canva-timer-btn" class="canva-footer-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+              <span>Timer</span>
+            </button>
+          </div>
+          <div class="canva-footer-right">
+            <div class="canva-zoom-wrap">
+              <input type="range" id="canva-zoom-slider" class="canva-zoom-slider" min="25" max="200" value="100" aria-label="Zoom level" />
+              <span id="canva-zoom-label" class="canva-zoom-label">100%</span>
+            </div>
+            <button type="button" id="canva-pages-toggle" class="canva-footer-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Pages</span>
+            </button>
+            <span id="canva-page-counter" class="canva-page-counter">1 / 1</span>
+            <button type="button" id="canva-fullscreen-btn" class="canva-footer-icon-btn" title="Fullscreen" aria-label="Fullscreen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+            <button type="button" id="canva-help-btn" class="canva-footer-icon-btn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+          </div>
+        </footer>
+
+      </main>
+
+    </div>
+  </div>
+  
+  <!-- ============ AUTH MODAL (LOGIN / SIGN UP) ============ -->
+  <div id="auth-modal-overlay" class="auth-modal-overlay" hidden aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="auth-modal-close" id="auth-modal-close" aria-label="Close">&times;</button>
+      <div class="auth-modal-header">
+        <div class="auth-modal-brand">Craft<span>Studio</span></div>
+        <h2 id="auth-modal-title" class="auth-modal-title">Welcome back</h2>
+        <p id="auth-modal-subtitle" class="auth-modal-subtitle">Log in to access your saved designs</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="auth-tab-login" role="tab" aria-selected="true">Log in</button>
+        <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false">Sign up</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div id="auth-field-name" class="auth-field" hidden>
+          <label for="auth-input-name">Full name</label>
+          <input type="text" id="auth-input-name" placeholder="e.g. Ali Khan" autocomplete="name" />
+        </div>
+        <div class="auth-field">
+          <label for="auth-input-email">Email</label>
+          <input type="email" id="auth-input-email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="auth-field">
+          <label for="auth-input-password">Password</label>
+          <input type="password" id="auth-input-password" placeholder="At least 6 characters" autocomplete="current-password" required />
+        </div>
+        <div id="auth-error" class="auth-error" hidden></div>
+        <button type="submit" id="auth-submit-btn" class="auth-submit-btn">Log in</button>
+      </form>
+    </div>
+  </div>
+  <script src="js/auth.js?v=1"></script>
+  <script src="js/templates.js?v=exp20"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/collaboration.js"></script>
+  <script src="js/export.js?v=exp1"></script>
+  <script src="js/app.js?v=exp19"></script>
+</body>
+</html>
